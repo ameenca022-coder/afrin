@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day Afrin ❤️</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ff4e73, #ff9a9e);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+        color: white;
+        overflow: hidden;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.12);
+        padding: 40px;
+        border-radius: 20px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 0 30px rgba(0,0,0,0.25);
+        max-width: 420px;
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 { font-size: 26px; }
+
+    .rose {
+        font-size: 65px;
+        cursor: pointer;
+        transition: transform 0.6s ease;
+    }
+
+    .bloom {
+        animation: bloom 0.8s forwards;
+    }
+
+    @keyframes bloom {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.6) rotate(15deg); }
+        100% { transform: scale(1.3); }
+    }
+
+    .message {
+        margin-top: 15px;
+        font-size: 18px;
+        display: none;
+    }
+
+    .flower {
+        position: absolute;
+        font-size: 24px;
+        animation: floatUp 5s linear forwards;
+        pointer-events: none;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-800px) rotate(360deg);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Touch the Rose, Afrin 🌹</h1>
+    <div id="rose" class="rose" onclick="bloomRose()">🌹</div>
+    <div id="msg" class="message">
+        Happy Rose Day, Afrin ❤️<br>
+        Just like this rose blooms,<br>
+        my love for you keeps growing forever 🌺✨
+    </div>
+</div>
+
+<script>
+function bloomRose() {
+    let rose = document.getElementById("rose");
+    let msg = document.getElementById("msg");
+
+    rose.innerHTML = "🌺";
+    rose.classList.add("bloom");
+    msg.style.display = "block";
+
+    // Create flying flowers
+    for (let i = 0; i < 30; i++) {
+        let flower = document.createElement("div");
+        flower.classList.add("flower");
+        flower.innerHTML = "🌸";
+
+        flower.style.left = Math.random() * window.innerWidth + "px";
+        flower.style.bottom = "0px";
+
+        flower.style.fontSize = (20 + Math.random() * 30) + "px";
+        flower.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+        document.body.appendChild(flower);
+
+        setTimeout(() => {
+            flower.remove();
+        }, 5000);
+    }
+}
+</script>
+
+</body>
+</html>
